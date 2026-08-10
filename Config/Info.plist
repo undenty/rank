@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- ComfyUI serves plain HTTP on a LAN address, which ATS blocks by
+	     default. NSAllowsLocalNetworking alone doesn't cover private IPv4
+	     ranges like 192.168.x.x, so arbitrary loads are required to reach a
+	     typical home server. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>ComfyPocket connects to the ComfyUI server running on your local network to configure and monitor renders.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Save rendered images from your ComfyUI server to your photo library.</string>
+</dict>
+</plist>
